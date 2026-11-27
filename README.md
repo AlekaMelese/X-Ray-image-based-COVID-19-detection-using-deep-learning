@@ -21,9 +21,36 @@ To classify chest X-ray images as normal or COVID-19 using a convolutional neura
 - **Model:** CNN (convolution and max-pooling layers with ReLU, dropout and batch normalization, dense layers with a sigmoid output), followed by SVM classification.
 - **Tools:** Python, OpenCV, Keras.
 
-### Important results
+### Important results and plots
 
-- The combination of augmentation, image segmentation and image cropping gave the best results: **99.8% training accuracy** and **99.1% test accuracy**.
+The paper reports three experiments, each trained for 50 epochs. The `Thresholding and Augmentation` notebook corresponds to Experiment 2.
+
+| Experiment | Preprocessing | Training accuracy | Test accuracy |
+|---|---|---|---|
+| 1 | Data augmentation, no segmentation | 99.0% | 98.1% |
+| 2 | Data augmentation + thresholding segmentation | 99.9% | 98.3% |
+| 3 | Data augmentation + segmentation + image cropping | **99.8%** | **99.1%** |
+
+Performance for 2-class classification (Table 2 in the paper):
+
+| Experiment | Class | Precision (%) | Recall (%) | F1-score (%) | Accuracy (%) |
+|---|---|---|---|---|---|
+| 1 | COVID-19 | 100 | 98 | 99 | 98.1 |
+|   | Normal | 99 | 100 | 99 | |
+| 2 | COVID-19 | 99 | 98 | 98 | 98.3 |
+|   | Normal | 98 | 99 | 98 | |
+| 3 | COVID-19 | 99 | 99 | 99 | **99.1** |
+|   | Normal | 99 | 99 | 99 | |
+
+Model hyperparameters (Table 1 in the paper): 3 × 3 kernels with same padding, pooling size 2, ReLU, learning rate 0.001, 50 epochs, batch size 64, dropout 0.3 and 0.4.
+
+<p align="center"> Proposed model system architecture (Fig. 1 in the paper)
+  <img src="paper_system_architecture.jpg" alt="System architecture" width="600"/>
+</p>
+
+<p align="center"> Confusion matrices of the three experiments on 600 COVID-19 and 600 normal test images (Fig. 13 in the paper)
+  <img src="paper_confusion_matrix.jpg" alt="Confusion Matrices" width="600"/>
+</p>
 
 > Note: For full details on dataset preparation, training setup, and hyperparameters, refer to the paper.
 
